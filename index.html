@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bank Simulator - Animated</title>
+    <style>
+      /* Animated Gradient Background */
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        text-align: center;
+        transition: background 0.5s ease;
+        background: linear-gradient(-45deg, #fff0f5, #ffb6c1, #ff69b4, #db7093);
+        background-size: 400% 400%;
+        animation: gradientBG 15s ease infinite;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      /* Dark Mode Styles */
+      body.dark-theme {
+        background: #1a1a1a; /* Static dark background or you can add dark gradient */
+        color: white;
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 40px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .dark-theme .container {
+        background: rgba(0, 0, 0, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      input {
+        width: 220px;
+        padding: 12px;
+        margin: 10px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        outline: none;
+      }
+
+      button {
+        border: none;
+        color: white;
+        border-radius: 8px;
+        background-color: #20b2aa;
+        cursor: pointer;
+        padding: 12px 24px;
+        margin: 8px;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background-color: #87cefa;
+        color: black;
+        transform: translateY(-2px);
+      }
+
+      #output {
+        margin-top: 20px;
+        font-size: 1.2rem;
+        font-weight: bold;
+      }
+
+      /* Dark Mode Toggle Button */
+      .theme-toggle {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: #333;
+      }
+      
+      .dark-theme .theme-toggle {
+        background: #f1f1f1;
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="theme-toggle" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+
+    <div class="container">
+      <h2>🏡😎 Bank Account Simulator</h2>
+      <input type="number" id="amount" placeholder="Enter the Amount" />
+      <br />
+
+      <button onclick="deposite()">Deposit</button>
+      <button onclick="withdraw()">Withdraw</button>
+      <button onclick="checkBal()">Check Balance</button>
+
+      <div id="output"></div>
+    </div>
+
+    <script>
+      class BankAccount {
+        balance = 0
+
+        deposite(amount) {
+          if (amount > 0) {
+            this.balance += amount
+            return '✅ Deposited: ₹' + amount
+          }
+          return '❌ Invalid amount'
+        }
+
+        withdraw(amount) {
+          if (amount > this.balance) {
+            return '⚠️ Insufficient balance'
+          }
+          if (amount <= 0) {
+            return '❌ Invalid amount'
+          }
+          this.balance -= amount
+          return '💸 Withdrawn: ₹' + amount
+        }
+
+        checkBalance() {
+          return '💰 Current Balance: ₹' + this.balance
+        }
+      }
+
+      const acc = new BankAccount()
+
+      // Function to toggle Dark Mode
+      function toggleDarkMode() {
+        document.body.classList.toggle('dark-theme');
+        const btn = document.querySelector('.theme-toggle');
+        if (document.body.classList.contains('dark-theme')) {
+          btn.innerText = "☀️ Light Mode";
+        } else {
+          btn.innerText = "🌙 Dark Mode";
+        }
+      }
+
+      function deposite() {
+        let amt = document.getElementById('amount').value
+        if(amt === "") return display("Please enter an amount");
+        display(acc.deposite(Number(amt)))
+      }
+
+      function withdraw() {
+        let amt = document.getElementById('amount').value
+        if(amt === "") return display("Please enter an amount");
+        display(acc.withdraw(Number(amt)))
+      }
+
+      function checkBal() {
+        display(acc.checkBalance())
+      }
+
+      function display(msg) {
+        document.getElementById('output').innerText = msg
+      }
+    </script>
+  </body>
+</html>
